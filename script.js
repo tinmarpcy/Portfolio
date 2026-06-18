@@ -13,13 +13,13 @@
   const EVENTS = [
     {
       slug: "gp-explorer",
-      title: "GP Explorer 3 — The Last Race",
+      title: "GP Explorer 3, The Last Race",
       tag: "Événement automobile",
       count: 11,
       wide: true,
       short: "Coordination avec les agences partenaires sur l'un des plus grands événements automobiles du moment.",
       long: [
-        "Le GP Explorer, c'est le rendez-vous automobile et créateurs de contenu de l'année. Pour cette 3ᵉ édition — The Last Race — j'ai participé activement à la coordination avec les agences partenaires.",
+        "Le GP Explorer, c'est le rendez-vous automobile et créateurs de contenu de l'année. Pour cette 3ᵉ édition, The Last Race, j'ai participé activement à la coordination avec les agences partenaires.",
         "Préparation, logistique terrain et présence de la marque sur un événement hors normes, suivi par des centaines de milliers de spectateurs.",
       ],
     },
@@ -47,7 +47,7 @@
     },
     {
       slug: "road-trip",
-      title: "Road Trip Influence — Allemagne",
+      title: "Road Trip Influence, Allemagne",
       tag: "Influence · International",
       count: 10,
       short: "Activations, accompagnement des créateurs de contenu et logistique d'un road trip international.",
@@ -77,9 +77,111 @@
      HEADER : style au scroll
      ======================================================= */
   const nav = document.getElementById("nav");
-  const onScroll = () => nav.classList.toggle("is-scrolled", window.scrollY > 24);
+  const toTop = document.getElementById("to-top");
+  const onScroll = () => {
+    nav.classList.toggle("is-scrolled", window.scrollY > 24);
+    if (toTop) toTop.classList.toggle("is-visible", window.scrollY > 600);
+  };
   onScroll();
   window.addEventListener("scroll", onScroll, { passive: true });
+
+  if (toTop) {
+    toTop.addEventListener("click", () => window.scrollTo(0, 0));
+  }
+
+  /* =======================================================
+     MODALE CV : porte de téléchargement + capture Formspree
+     >>> À ACTIVER : remplacer l'ID ci-dessous par votre identifiant
+         Formspree (https://formspree.io -> New form -> copier l'ID
+         qui ressemble à "xyzabcd"). Tant que ce n'est pas fait, le CV
+         se télécharge mais vous ne recevez PAS les coordonnées.
+     ======================================================= */
+  const CV_FORMSPREE_ID = "xojzoepr";
+  const CV_FILE = "assets/CV_Martin_Pacey.pdf";
+
+  const cvModal = document.getElementById("cv-modal");
+  if (cvModal) {
+    const cvOpen = document.getElementById("cv-open");
+    const cvClose = document.getElementById("cv-close");
+    const cvForm = document.getElementById("cv-form");
+    const cvStatus = document.getElementById("cv-status");
+    let cvLastFocused = null;
+
+    const openCv = () => {
+      cvLastFocused = document.activeElement;
+      cvModal.classList.add("is-open");
+      cvModal.setAttribute("aria-hidden", "false");
+      document.body.style.overflow = "hidden";
+      requestAnimationFrame(() => {
+        const first = cvForm.querySelector("input");
+        if (first) first.focus();
+      });
+    };
+    const closeCv = () => {
+      cvModal.classList.remove("is-open");
+      cvModal.setAttribute("aria-hidden", "true");
+      if (!modal.classList.contains("is-open")) document.body.style.overflow = "";
+      if (cvLastFocused) cvLastFocused.focus();
+    };
+
+    const downloadCv = () => {
+      const a = document.createElement("a");
+      a.href = CV_FILE;
+      a.download = "CV_Martin_Pacey.pdf";
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+    };
+
+    if (cvOpen) cvOpen.addEventListener("click", openCv);
+    if (cvClose) cvClose.addEventListener("click", closeCv);
+    cvModal.querySelectorAll("[data-cv-close]").forEach((el) =>
+      el.addEventListener("click", closeCv)
+    );
+    document.addEventListener("keydown", (e) => {
+      if (cvModal.classList.contains("is-open") && e.key === "Escape") closeCv();
+    });
+
+    cvForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (!cvForm.checkValidity()) {
+        cvForm.reportValidity();
+        return;
+      }
+      cvStatus.textContent = "Préparation du téléchargement…";
+      const data = new FormData(cvForm);
+      if (!CV_FORMSPREE_ID.startsWith("VOTRE_ID")) {
+        try {
+          await fetch("https://formspree.io/f/" + CV_FORMSPREE_ID, {
+            method: "POST",
+            body: data,
+            headers: { Accept: "application/json" },
+          });
+        } catch (err) {
+          /* on télécharge quand même */
+        }
+      }
+      downloadCv();
+      cvStatus.textContent = "Merci ! Le téléchargement a démarré.";
+      cvForm.reset();
+    });
+
+    const cvCopy = document.getElementById("cv-li-copy");
+    const cvMsg = document.getElementById("cv-li-msg");
+    if (cvCopy && cvMsg) {
+      cvCopy.addEventListener("click", async () => {
+        try {
+          await navigator.clipboard.writeText(cvMsg.value);
+        } catch (err) {
+          cvMsg.select();
+          document.execCommand("copy");
+        }
+        const original = cvCopy.textContent;
+        cvCopy.textContent = "Message copié ✓";
+        setTimeout(() => (cvCopy.textContent = original), 2000);
+      });
+    }
+  }
 
   /* =======================================================
      BASCULE DE VUE  (Professionnel / Créatif)
@@ -185,7 +287,7 @@
     tapasGrid.innerHTML = TAPAS_PHOTOS.map(
       (src, i) =>
         `<button class="tapas__shot" data-index="${i}" aria-label="Agrandir la photo ${i + 1}">
-           <img src="${src}" alt="Tapas Nocturne — photo ${i + 1}" loading="lazy" />
+           <img src="${src}" alt="Tapas Nocturne, photo ${i + 1}" loading="lazy" />
          </button>`
     ).join("");
     tapasGrid.addEventListener("click", (e) => {
@@ -226,7 +328,7 @@
       .map(
         (src, i) =>
           `<button class="modal__shot${i === 0 ? " modal__shot--lead" : ""}" data-index="${i}" aria-label="Agrandir la photo ${i + 1}">
-             <img src="${src}" alt="${ev.title} — photo ${i + 1}" loading="lazy" />
+             <img src="${src}" alt="${ev.title}, photo ${i + 1}" loading="lazy" />
            </button>`
       )
       .join("");
