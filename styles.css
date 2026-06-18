@@ -194,6 +194,19 @@ ul, ol { list-style: none; }
 }
 .nav__links a:not(.nav__cta):hover { color: var(--ink); }
 .nav__links a:not(.nav__cta):hover::after { width: 100%; }
+.nav__actions { display: flex; align-items: center; gap: 0.5rem; }
+.nav__cv {
+  display: flex; align-items: center; gap: 0.4em;
+  font: inherit; font-size: inherit; font-weight: 600; cursor: pointer;
+  background: #fff; color: var(--ink);
+  border: 1.5px solid var(--ink);
+  padding: 0.5em 1.1em;
+  border-radius: 100px;
+  transition: transform 0.35s var(--ease), background 0.3s var(--ease), color 0.3s var(--ease);
+  white-space: nowrap;
+}
+.nav__cv:hover { transform: translateY(-2px); background: var(--ink); color: #fff; }
+.nav__cv svg { flex-shrink: 0; }
 .nav__cta {
   background: var(--ink);
   color: var(--paper) !important;

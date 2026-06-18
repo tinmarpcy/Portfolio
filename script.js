@@ -134,6 +134,8 @@
     };
 
     if (cvOpen) cvOpen.addEventListener("click", openCv);
+    const cvOpenNav = document.getElementById("cv-open-nav");
+    if (cvOpenNav) cvOpenNav.addEventListener("click", openCv);
     if (cvClose) cvClose.addEventListener("click", closeCv);
     cvModal.querySelectorAll("[data-cv-close]").forEach((el) =>
       el.addEventListener("click", closeCv)
