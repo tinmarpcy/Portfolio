@@ -1,0 +1,20 @@
+🏢 LOGOS DES ENTREPRISES — PARCOURS
+===================================
+
+Dépose ici les logos officiels, AVEC CES NOMS EXACTS :
+
+  cupra.svg        → CUPRA
+  volkswagen.svg   → Volkswagen (sert pour VW France ET VW Group)
+  cardinal.svg     → Cardinal Global Logistics
+  mbs.svg          → Montpellier Business School
+
+FORMAT IDÉAL : SVG (vectoriel = net à n'importe quelle taille, "4K").
+  - À défaut, un PNG sur fond TRANSPARENT en haute résolution.
+  - Si tu mets des PNG, nomme-les pareil mais en .png (cupra.png, …)
+    et dis-le moi : je bascule les liens en .png en 2 secondes.
+
+Où les trouver : worldvectorlogo.com, seeklogo.com, brandfetch.com,
+ou le kit presse / charte de chaque marque.
+
+Tant que les fichiers ne sont pas là, aucun logo ne s'affiche (et ça
+ne casse rien) — ils apparaîtront automatiquement dès que tu les déposes.

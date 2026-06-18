@@ -1,0 +1,28 @@
+📸 GUIDE PHOTOS — PORTFOLIO MARTIN PACEY
+========================================
+
+Dépose tes photos dans le bon dossier (voir noms ci-dessous).
+Pas besoin de les renommer, je m'en occupe.
+
+OÙ METTRE QUOI
+--------------
+- moi/            → tes portraits. Idéalement :
+                    • 1 portrait "pro" net (visage, fond simple) pour l'accueil et la partie pro
+                    • 1-2 photos plus perso/créatives (ambiance event, en action) pour réchauffer le site
+- cupra/<event>/  → les photos de chaque événement CUPRA, dans le bon sous-dossier
+- volkswagen/     → visuels de ta période Volkswagen (campagnes, événements) — optionnel
+- tapas-nocturne/ → photos de soirées, de sets, du collectif
+- autres/         → tout le reste
+
+CE QUI REND UN PORTFOLIO BEAU (à privilégier si tu as le choix)
+---------------------------------------------------------------
+✓ La meilleure qualité possible (les photos d'origine, pas des captures d'écran ou des images compressées d'Instagram)
+✓ Le plus grand format / la plus haute résolution disponible
+✓ Des photos lumineuses, nettes, bien cadrées
+✓ Des photos où il se passe quelque chose (foule, action, ambiance) > photos statiques
+✓ Format paysage (horizontal) pour les grandes bannières, portrait pour les portraits
+✗ Éviter : photos floues, sombres, avec un gros watermark, ou très basse définition
+
+Quand tu as déposé un lot, dis-moi simplement "c'est bon" et je les intègre.
+Ce n'est pas bloquant : je peux construire le site avec des emplacements réservés
+et tu ajoutes/remplaces les photos quand tu veux.
